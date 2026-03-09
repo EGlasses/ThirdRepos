@@ -15,6 +15,7 @@ namespace Ticketing
         int mSection = 2;
         int mQuantity = 0;
         bool mDiscount = false;
+        bool mChildDiscount = false;
 
         public TicketsForm()
         {
@@ -30,8 +31,12 @@ namespace Ticketing
         {
             mQuantity = int.Parse(txtQuantity.Text);
 
+            mDiscount = false;
+            mChildDiscount = false;
             if (chkDiscount.Checked)
                 { mDiscount = true; }
+            if (childCheckBox.Checked)
+                { mChildDiscount = true; }
 
             if (radBalcony.Checked)
                 { mSection = 1; }
@@ -40,10 +45,26 @@ namespace Ticketing
             if (radBox.Checked)
                 { mSection = 3; }
 
-            mTicketPrice = new TicketPrice(mSection, mQuantity, mDiscount);
+            mTicketPrice = new TicketPrice(mSection, mQuantity, mDiscount, mChildDiscount);
 
             mTicketPrice.calculatePrice();
             lblAmount.Text = System.Convert.ToString(mTicketPrice.AmountDue);
         }
-     }
+
+        private void chkDiscount_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkDiscount.Checked) 
+            {
+                childCheckBox.Checked = false;
+            }
+        }
+
+        private void childCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+            if (childCheckBox.Checked) 
+            {
+                chkDiscount.Checked = false;
+            }
+        }
+    }
 }
