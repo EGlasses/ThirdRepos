@@ -26,6 +26,13 @@
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
         /// </summary>
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
         private void InitializeComponent()
         {
             this.lblQuantity = new System.Windows.Forms.Label();
@@ -38,7 +45,14 @@
             this.radBox = new System.Windows.Forms.RadioButton();
             this.grpSection = new System.Windows.Forms.GroupBox();
             this.cmdCalculate = new System.Windows.Forms.Button();
+            this.childCheckBox = new System.Windows.Forms.CheckBox();
             this.backStalls = new System.Windows.Forms.RadioButton();
+            this.grpSection.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // lblQuantity
+            // 
+            this.lblQuantity.AutoSize = true;
             this.grpSection.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -89,6 +103,7 @@
             this.chkDiscount.TabIndex = 5;
             this.chkDiscount.Text = "Senior / Student";
             this.chkDiscount.UseVisualStyleBackColor = true;
+            this.chkDiscount.CheckedChanged += new System.EventHandler(this.chkDiscount_CheckedChanged);
             // 
             // radBalcony
             // 
@@ -151,6 +166,17 @@
             this.cmdCalculate.UseVisualStyleBackColor = true;
             this.cmdCalculate.Click += new System.EventHandler(this.cmdCalculate_Click);
             // 
+            // childCheckBox
+            // 
+            this.childCheckBox.AutoSize = true;
+            this.childCheckBox.Location = new System.Drawing.Point(328, 117);
+            this.childCheckBox.Name = "childCheckBox";
+            this.childCheckBox.Size = new System.Drawing.Size(59, 20);
+            this.childCheckBox.TabIndex = 11;
+            this.childCheckBox.Text = "Child";
+            this.childCheckBox.UseVisualStyleBackColor = true;
+            this.childCheckBox.CheckedChanged += new System.EventHandler(this.childCheckBox_CheckedChanged);
+            // 
             // radioButton1
             // 
             this.backStalls.AutoSize = true;
@@ -166,6 +192,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(811, 548);
+            this.Controls.Add(this.childCheckBox);
             this.ClientSize = new System.Drawing.Size(811, 548);
             this.Controls.Add(this.cmdCalculate);
             this.Controls.Add(this.grpSection);
@@ -197,7 +225,8 @@
         private System.Windows.Forms.RadioButton radBox;
         private System.Windows.Forms.GroupBox grpSection;
         private System.Windows.Forms.Button cmdCalculate;
+        private System.Windows.Forms.CheckBox childCheckBox;
         private System.Windows.Forms.RadioButton backStalls;
+        #endregion
     }
 }
-
